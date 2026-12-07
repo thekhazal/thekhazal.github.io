@@ -855,7 +855,7 @@ const app = document.getElementById('app');
 function el(tag, cls, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (text !== undefined) e.textContent = text;
+    if (text !== undefined) setFace(e, text);
     return e;
 }
 
@@ -1332,7 +1332,7 @@ function nxWrong(parts, fb) {
 }
 function cardBtn(face, big) {
     const c = el('button', 'card');
-    if (big) { c.textContent = face; c.style.fontSize = big; } else c.appendChild(el('span', 'emoji', face));
+    if (big) { setFace(c, face); c.style.fontSize = big; } else c.appendChild(el('span', 'emoji', face));
     return c;
 }
 
@@ -1355,7 +1355,7 @@ function gPara() {
         c.appendChild(bk); c.dataset.k = face; c.setAttribute('aria-label', '?');
         c.onclick = () => {
             if (busy || game.locked || c.dataset.done || c === first) return;
-            c.classList.add('open'); bk.textContent = face;
+            c.classList.add('open'); setFace(bk, face);
             if (!first) { first = c; speakSeq([name], name); return; }
             const a = first; first = null;
             if (a.dataset.k === face) {
@@ -1365,7 +1365,7 @@ function gPara() {
             } else {
                 busy = true; mism++; missAdd(face); speakSeq([name], name);
                 const cur = scene;
-                setTimeout(() => { if (cur !== scene) return; [a, c].forEach(x => { x.classList.remove('open'); x.querySelector('.nx-back').textContent = '❓'; }); busy = false; }, 1000);
+                setTimeout(() => { if (cur !== scene) return; [a, c].forEach(x => { x.classList.remove('open'); setFace(x.querySelector('.nx-back'), '❓'); }); busy = false; }, 1000);
             }
         };
         grid.appendChild(c);
@@ -1431,7 +1431,7 @@ function gBallong() {
     const colors = ['#ef5b5b', '#4a90e2', '#43b581', '#f5a623', '#a259d9', '#f06fa8'];
     sample(vals, vals.length).forEach((v, i) => {
         const b = el('button', 'nx-balloon'); if (vals.length > 5) { const per = Math.ceil(vals.length / 2), col = i % per, row = Math.floor(i / per); b.style.width = '64px'; b.style.height = '80px'; b.style.fontSize = '26px'; b.style.bottom = (row ? 170 : 20) + 'px'; b.style.left = 'calc(' + ((col + 0.5) * 100 / per) + '% - 32px)'; } else b.style.left = 'calc(' + ((i + 0.5) * 100 / vals.length) + '% - 42px)'; b.style.background = colors[i % colors.length]; b.style.animationDelay = (i * 0.4) + 's';
-        b.textContent = v.face; b.setAttribute('aria-label', v.name || v.face);
+        setFace(b, v.face); b.setAttribute('aria-label', v.name || v.face);
         b.onclick = () => {
             if (game.locked || b.dataset.gone) return;
             clearTimeout(roundTimer); stopSpeech();

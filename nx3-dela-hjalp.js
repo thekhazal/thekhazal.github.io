@@ -313,23 +313,23 @@
         try {
             if (q.kind === 'plusminus' && q.op === '+') {
                 /* Visa a saker, lägg till b en i taget och räkna vidare */
-                line.textContent = sym.repeat(q.a);
+                setFace(line, sym.repeat(q.a));
                 if (!await sayStep(dclip(q.a), cur)) throw 0;
                 for (let i = 1; i <= q.b; i++) {
-                    line.textContent = sym.repeat(q.a) + ' ' + sym.repeat(i);
+                    setFace(line, sym.repeat(q.a) + ' ' + sym.repeat(i));
                     countEl.textContent = String(q.a + i);
                     if (!await sayStep(dclip(q.a + i), cur)) throw 0;
                 }
             } else if (q.kind === 'plusminus') {
                 /* Visa a saker, stryk b en i taget och räkna bakåt */
-                line.textContent = sym.repeat(q.a);
+                setFace(line, sym.repeat(q.a));
                 if (!await sayStep(dclip(q.a), cur)) throw 0;
                 for (let i = 1; i <= q.b; i++) {
                     const left = q.a - i;
                     line.innerHTML = '';
                     const gone = el('span', 'off', sym.repeat(i));
                     line.appendChild(gone);
-                    line.appendChild(document.createTextNode(sym.repeat(left)));
+                    const rest = el('span', '', ''); setFace(rest, sym.repeat(left)); line.appendChild(rest);
                     countEl.textContent = String(left);
                     if (!await sayStep(dclip(left), cur)) throw 0;
                 }
@@ -338,7 +338,7 @@
                 const bowls = [];
                 for (let i = 0; i < q.a; i++) { const b = el('span', 'why-bowl', ''); line.appendChild(b); bowls.push(b); }
                 for (let i = 0; i < q.a; i++) {
-                    bowls[i].textContent = sym.repeat(q.b);
+                    setFace(bowls[i], sym.repeat(q.b));
                     bowls[i].classList.add('fill');
                     countEl.textContent = String(q.b * (i + 1));
                     if (!await sayStep(dclip(q.b * (i + 1)), cur)) throw 0;
@@ -351,7 +351,7 @@
                 for (let i = 0; i < q.a; i++) {
                     const pi = i % q.b;
                     countsArr[pi]++;
-                    plates[pi].textContent = sym.repeat(countsArr[pi]);
+                    setFace(plates[pi], sym.repeat(countsArr[pi]));
                     if (!await sleep(300, cur)) throw 0;
                 }
                 plates.forEach(p => p.classList.add('fill'));

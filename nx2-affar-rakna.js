@@ -126,7 +126,7 @@
                     playSound('clickSound');
                     if (left[f] === 0) {
                         c.classList.add('done'); if (badge) badge.remove();
-                        rows[f].row.classList.add('done'); rows[f].chk.textContent = '✔';
+                        rows[f].row.classList.add('done'); setFace(rows[f].chk, '✔');
                         done++;
                     } else if (badge) badge.textContent = '×' + left[f];
                     if (done === total) { missDel(key); levelStep(true); nxRight([itemName(f, false), T('Rätt!')], itemName(f, false) + '. ' + T('Rätt!')); }
